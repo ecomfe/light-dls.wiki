@@ -22,3 +22,27 @@
 - 当前项用 `current` 而不用 `active`，后者用来表示交互状态
 - 常见的样式变体：`primary`/`strong`/`normal`/`aux`/...
 - 允许的尺寸变体：`xs`/`s`/`m`/`l`/`xl`，支持几种尺寸视组件设计稿而定
+
+## 测试
+
+组件 token 的测试，请创建两个文件：`test/specs/<component-name>/<component-name>.{less,css}`。
+
+其中 `.less` 文件内容如下：
+
+```
+div {
+  -dls-component-name-property: @dls-component-name-property;
+  // ...more...
+}
+```
+
+对应的 `.css` 文件内容为：
+
+```
+div {
+  -dls-component-name-property: 12px;
+  // ...more...
+}
+```
+
+添加完 test spec 后在项目根目录运行 `npm run test` 即可。
